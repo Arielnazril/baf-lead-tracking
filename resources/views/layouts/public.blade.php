@@ -7,8 +7,8 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body {
-            background-color: #F6F5F1;
-            color: #18181B;
+            background-color: #F4F7FB;
+            color: #0F172A;
             font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
         }
         .font-editorial {
@@ -17,41 +17,53 @@
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
-    <div class="bg-zinc-900 text-zinc-200 text-xs border-b border-zinc-800">
+    <!-- Top Bar Biru Tua BAF -->
+    <div class="bg-[#072752] text-slate-200 text-xs border-b border-[#0B3B78]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
-            <span>Wilayah Layanan: Pontianak • Singkawang • Sambas • Sanggau • Sandai / Ketapang</span>
-            <span class="text-zinc-400">Alur Layanan: Pengajuan → Verifikasi & Survei Lapangan → Analisis Kredit</span>
+            <span>Cabang &amp; Area: Pontianak • Singkawang • Sambas • Sanggau • Sandai / Ketapang</span>
+            <span class="text-[#FCD34D] font-medium">Visionary • Reliable • Accessible</span>
         </div>
     </div>
 
-    <header class="bg-[#F6F5F1]/95 backdrop-blur border-b border-stone-300 sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-            <a href="{{ route('public.home') }}" class="flex items-baseline gap-3">
-                <span class="font-editorial text-2xl font-bold tracking-tight text-zinc-900">BAF</span>
-                <span class="h-4 w-[1px] bg-stone-400"></span>
-                <span class="text-xs uppercase tracking-[0.18em] text-stone-600 font-semibold">Kalimantan Barat</span>
+    <!-- Header Utama -->
+    <header class="bg-white/95 backdrop-blur border-b-2 border-[#0B3B78] sticky top-0 z-30 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+            <a href="{{ route('public.home') }}" class="flex items-center gap-3.5">
+                <div class="bg-white px-2.5 py-1.5 rounded-lg border border-slate-200 flex items-center justify-center">
+                    <img
+                        src="{{ asset('images/baf-logo.jpg') }}"
+                        alt="Logo PT Bussan Auto Finance"
+                        class="h-14 sm:h-16 w-auto max-w-[230px] object-contain"
+                        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                    >
+                    <span class="hidden font-editorial text-2xl font-bold tracking-tight text-[#0B3B78]">BAF</span>
+                </div>
+                <div class="border-l border-slate-300 pl-3.5">
+                    <div class="text-xs uppercase tracking-[0.16em] text-[#0B3B78] font-bold">Kalimantan Barat</div>
+                    <div class="text-[11px] text-slate-500">Lead, Survei &amp; Tracking Pembiayaan</div>
+                </div>
             </a>
 
             <nav class="flex items-center gap-2 sm:gap-3 text-sm">
-                <a href="{{ route('public.home') }}#form-pengajuan" class="px-3.5 py-2 text-zinc-700 hover:text-zinc-950 font-medium">
+                <a href="{{ route('public.home') }}#form-pengajuan" class="px-3.5 py-2 rounded-lg text-slate-700 hover:text-[#0B3B78] hover:bg-blue-50/70 font-medium transition">
                     Ajukan Pembiayaan
                 </a>
-                <a href="{{ route('public.track') }}" class="px-3.5 py-2 text-zinc-700 hover:text-zinc-950 font-medium">
+                <a href="{{ route('public.track') }}" class="px-3.5 py-2 rounded-lg text-slate-700 hover:text-[#0B3B78] hover:bg-blue-50/70 font-medium transition">
                     Cek Status
                 </a>
 
                 @auth
-                    <a href="{{ route('dashboard.index') }}" class="px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white text-xs uppercase tracking-wider font-semibold">
+                    <a href="{{ route('dashboard.index') }}" class="px-4 py-2 rounded-lg bg-[#0B3B78] hover:bg-[#072752] text-white text-xs uppercase tracking-wider font-semibold transition">
                         Workspace ({{ auth()->user()->role === 'supervisor' ? 'Supervisor' : 'AO' }})
                     </a>
                     <form action="{{ route('logout') }}" method="POST" class="inline">
                         @csrf
-                        <button type="submit" class="px-3 py-2 border border-stone-300 hover:border-zinc-900 text-xs text-zinc-700 cursor-pointer">
+                        <button type="submit" class="px-3 py-2 rounded-lg border border-slate-300 hover:border-[#0B3B78] text-xs text-slate-700 cursor-pointer transition">
                             Keluar
                         </button>
                     </form>
                 @else
-                    <a href="{{ route('login') }}" class="px-4 py-2 border border-zinc-900 text-zinc-900 hover:bg-zinc-900 hover:text-white transition text-xs uppercase tracking-wider font-semibold">
+                    <a href="{{ route('login') }}" class="px-4 py-2 rounded-lg bg-[#F5B800] hover:bg-[#E0A800] text-[#072752] text-xs uppercase tracking-wider font-bold transition">
                         Masuk Petugas
                     </a>
                 @endauth
@@ -62,7 +74,7 @@
     <main class="flex-1">
         @if (session('success'))
             <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5">
-                <div class="border-l-4 border-emerald-700 bg-white border border-stone-200 px-4 py-3 text-sm text-zinc-800">
+                <div class="border-l-4 border-emerald-600 bg-white border border-slate-200 px-4 py-3 rounded-r-lg text-sm text-slate-800 shadow-2xs">
                     {{ session('success') }}
                 </div>
             </div>
@@ -70,7 +82,7 @@
 
         @if (session('error'))
             <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5">
-                <div class="border-l-4 border-red-700 bg-white border border-stone-200 px-4 py-3 text-sm text-red-900">
+                <div class="border-l-4 border-red-600 bg-white border border-slate-200 px-4 py-3 rounded-r-lg text-sm text-red-900 shadow-2xs">
                     {{ session('error') }}
                 </div>
             </div>
@@ -79,10 +91,10 @@
         @yield('content')
     </main>
 
-    <footer class="border-t border-stone-300 bg-white py-6 text-xs text-stone-600">
+    <footer class="border-t border-slate-200 bg-[#072752] text-slate-300 py-6 text-xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2">
-            <div>Sistem Manajemen Lead, Survei & Verifikasi Pembiayaan • Laravel Backend Portfolio</div>
-            <div class="font-mono text-[11px] text-stone-500">API v1: /api/v1/areas/kalbar &amp; /api/v1/applications/track</div>
+            <div>Sistem Manajemen Lead, Survei &amp; Verifikasi Pembiayaan • Simulasi Portofolio Laravel</div>
+            <div class="font-mono text-[11px] text-[#FCD34D]">API v1: /api/v1/areas/kalbar &amp; /api/v1/applications/track</div>
         </div>
     </footer>
 </body>
