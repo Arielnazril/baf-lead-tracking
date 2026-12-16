@@ -8,6 +8,17 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Application extends Model
 {
+        public function surveyReports(): HasMany
+    {
+        return $this->hasMany(\App\Models\SurveyReport::class)->latest();
+    }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(\App\Models\InstallmentPayment::class)->orderBy('installment_number');
+    }
+
+
     protected $fillable = [
         'ticket_code',
         'applicant_name',

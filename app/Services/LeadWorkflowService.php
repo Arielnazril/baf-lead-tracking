@@ -46,14 +46,26 @@ class LeadWorkflowService
         });
     }
 
-    public function calculateIndicativeInstallment(?int $amount, int $tenor): ?int
-    {
+    /**
+     * Menghitung estimasi angsuran bulanan nasabah ke BAF.
+     * Default memakai ilustrasi awal (bukan penawaran mengikat).
+     */
+    public function calculateIndicativeInstallment(
+        ?int $amount,
+        int $tenor,
+        int $downPaymentAmount = 0,
+        float $totalMultiplier = 1.18
+    ): ?int {
         if (!$amount || $amount <= 0 || $tenor <= 0) {
             return null;
         }
 
-        // Ilustrasi estimasi awal (bukan penawaran mengikat)
-        return (int) round(($amount * 1.18) / $tenor);
+        $financedPrincipal = max(0, $amount - max(0, $downPaymentAmount));
+        if ($financedPrincipal <= 0) {
+            return 0;
+        }
+
+        return (int) round(($financedPrincipal * $totalMultiplier) / $tenor);
     }
 
     public function evaluateCapacityRatio(Application $application): array
@@ -94,6 +106,38 @@ class LeadWorkflowService
         ];
     }
 
+    /**
+     * Ringkasan pembayaran angsuran setelah pengajuan disetujui (APPROVED).
+     */
+    public function summarizePaymentProgress(Application $application): array
+    {
+        $tenorMonths = max(1, (int) ($application->tenor_months ?? 12));
+        $monthlyInstallment = (int) ($application->estimated_installment
+            ?? $this->calculateIndicativeInstallment(
+                $application->estimated_amount ? (int) $application->estimated_amount : null,
+                $tenorMonths
+            )
+            ?? 0);
+
+        $payments = $application->relationLoaded('payments')
+            ? $application->payments
+            : collect();
+
+        $paidCount = $payments->count();
+        $totalPaid = (int) $payments->sum('amount_paid');
+        $estimatedTotalObligation = $monthlyInstallment * $tenorMonths;
+        $remainingBalance = max(0, $estimatedTotalObligation - $totalPaid);
+
+        return [
+            'paid_count' => $paidCount,
+            'tenor_months' => $tenorMonths,
+            'monthly_installment' => $monthlyInstallment,
+            'total_paid' => $totalPaid,
+            'estimated_total_obligation' => $estimatedTotalObligation,
+            'remaining_balance' => $remainingBalance,
+        ];
+    }
+
     public function transitionStatus(Application $application, string $newStatus, User $actor, ?string $note = null): Application
     {
         $allowedTransitions = [
@@ -105,8 +149,16 @@ class LeadWorkflowService
 
         $currentStatus = $application->status;
 
+        if ($currentStatus === $newStatus) {
+            throw new InvalidArgumentException("Pengajuan sudah berada pada tahap {$currentStatus}.");
+        }
+
+        if (in_array($newStatus, ['APPROVED', 'REJECTED'], true) && $currentStatus !== 'CREDIT_REVIEW') {
+            throw new InvalidArgumentException("Keputusan {$newStatus} hanya dapat dilakukan setelah pengajuan berada pada tahap CREDIT_REVIEW (saat ini: {$currentStatus}).");
+        }
+
         if (!isset($allowedTransitions[$currentStatus]) || !in_array($newStatus, $allowedTransitions[$currentStatus], true)) {
-            throw new InvalidArgumentException("Transisi status dari {$currentStatus} ke {$newStatus} tidak valid.");
+            throw new InvalidArgumentException("Transisi status dari {$currentStatus} ke {$newStatus} tidak mengikuti alur proses.");
         }
 
         if ($newStatus === 'CREDIT_REVIEW') {
@@ -116,12 +168,12 @@ class LeadWorkflowService
                 ->exists();
 
             if (!$hasValidKtp) {
-                throw new InvalidArgumentException('Dokumen KTP wajib diunggah dan berstatus VALID sebelum masuk ke tahap Analisis Kredit.');
+                throw new InvalidArgumentException('Dokumen KTP wajib diunggah dan berstatus VALID sebelum masuk ke tahap CREDIT_REVIEW.');
             }
         }
 
         if (in_array($newStatus, ['APPROVED', 'REJECTED'], true) && !$actor->isSupervisor()) {
-            throw new InvalidArgumentException('Hanya Supervisor yang berwenang menetapkan keputusan akhir (APPROVED / REJECTED).');
+            throw new InvalidArgumentException('Hanya akun Supervisor yang berwenang menetapkan keputusan akhir (APPROVED / REJECTED).');
         }
 
         return DB::transaction(function () use ($application, $currentStatus, $newStatus, $actor, $note) {
@@ -156,6 +208,7 @@ class LeadWorkflowService
     {
         return User::where('role', 'ao')
             ->where('area_id', $areaId)
+            ->where('is_active', true)
             ->withCount(['assignedApplications as active_leads_count' => function ($query) {
                 $query->whereNotIn('status', ['APPROVED', 'REJECTED']);
             }])

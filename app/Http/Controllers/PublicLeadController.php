@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreApplicationRequest;
+use App\Http\Requests\StorePublicLeadRequest;
 use App\Models\Application;
 use App\Models\Area;
 use App\Models\FinancingProduct;
 use App\Services\LeadWorkflowService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class PublicLeadController extends Controller
@@ -19,19 +20,25 @@ class PublicLeadController extends Controller
 
     public function index(): View
     {
+        $productsQuery = FinancingProduct::query();
+        if (Schema::hasColumn('financing_products', 'is_active')) {
+            $productsQuery->where('is_active', true);
+        }
+
         return view('public.home', [
-            'areas' => Area::orderBy('name')->get(),
-            'products' => FinancingProduct::orderBy('id')->get(),
+            'areas' => Area::orderBy('id')->get(),
+            'products' => $productsQuery->orderBy('id')->get(),
         ]);
     }
 
-    public function store(StoreApplicationRequest $request): RedirectResponse
+    public function store(StorePublicLeadRequest $request): RedirectResponse
     {
         $application = $this->workflow->createLead($request->validated());
 
         return redirect()
             ->route('public.track', ['query' => $application->ticket_code])
-            ->with('created_ticket', $application->ticket_code);
+            ->with('created_ticket', $application->ticket_code)
+            ->with('success', "Pengajuan berhasil dikirim! Kode tracking Anda: {$application->ticket_code}");
     }
 
     public function track(Request $request): View
@@ -43,10 +50,24 @@ class PublicLeadController extends Controller
         if ($query !== '') {
             $normalizedPhone = preg_replace('/[^0-9]/', '', $query);
 
-            $application = Application::with(['area', 'product', 'assignedAo', 'statusHistories'])
-                ->whereRaw('UPPER(ticket_code) = ?', [strtoupper($query)])
-                ->when($normalizedPhone !== '', function ($q) use ($normalizedPhone) {
-                    $q->orWhere('applicant_phone', $normalizedPhone);
+            $relations = [
+                'area',
+                'product',
+                'assignedAo',
+                'statusHistories.changer',
+            ];
+
+            if (Schema::hasTable('installment_payments')) {
+                $relations[] = 'payments';
+            }
+
+            $application = Application::with($relations)
+                ->where(function ($q) use ($query, $normalizedPhone) {
+                    $q->where('ticket_code', 'like', "%{$query}%");
+
+                    if ($normalizedPhone !== '') {
+                        $q->orWhere('applicant_phone', 'like', "%{$normalizedPhone}%");
+                    }
                 })
                 ->latest()
                 ->first();
@@ -57,10 +78,10 @@ class PublicLeadController extends Controller
         }
 
         $aoWhatsAppUrl = null;
-        if ($application?->assignedAo?->phone) {
+        if ($application && $application->assignedAo?->phone) {
             $aoWhatsAppUrl = $this->workflow->buildWhatsAppUrl(
                 $application->assignedAo->phone,
-                "Halo Kak {$application->assignedAo->name}, saya {$application->applicant_name} dengan kode pengajuan {$application->ticket_code} ingin menanyakan proses pembiayaan saya."
+                "Halo Kak {$application->assignedAo->name}, saya ingin menanyakan progres pengajuan pembiayaan dengan kode {$application->ticket_code}."
             );
         }
 

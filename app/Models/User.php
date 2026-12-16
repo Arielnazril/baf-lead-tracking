@@ -12,12 +12,15 @@ class User extends Authenticatable
     use Notifiable;
 
     protected $fillable = [
+        'employee_code',
         'name',
         'email',
         'password',
         'role',
         'phone',
         'area_id',
+        'is_active',
+        'last_login_at',
     ];
 
     protected $hidden = [
@@ -27,6 +30,8 @@ class User extends Authenticatable
 
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'last_login_at' => 'datetime',
+        'is_active' => 'boolean',
         'password' => 'hashed',
     ];
 

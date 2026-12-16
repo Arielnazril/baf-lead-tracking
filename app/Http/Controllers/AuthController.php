@@ -22,6 +22,21 @@ class AuthController extends Controller
         ]);
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
+            $user = Auth::user();
+
+            if (!$user->is_active) {
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                return back()
+                    ->withInput($request->only('email', 'remember'))
+                    ->withErrors([
+                        'email' => 'Akun petugas ini sedang nonaktif. Hubungi Supervisor cabang.',
+                    ]);
+            }
+
+            $user->forceFill(['last_login_at' => now()])->save();
             $request->session()->regenerate();
 
             return redirect()->intended(route('dashboard.index'));

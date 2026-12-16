@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="max-w-md mx-auto px-4 sm:px-6 py-8 sm:py-12">
-    <div class="bg-white rounded-lg shadow-sm border border-slate-300 overflow-hidden">
+    <div class="bg-white rounded-lg shadow-sm border border-slate-300 overflow-hidden card-reactive gsap-stagger">
         <div class="bg-[#072752] border-b-4 border-[#F5B800] p-6 sm:p-7 text-white">
             <span class="inline-block text-[11px] uppercase tracking-widest text-[#FCD34D] font-bold mb-1">Portal Internal Cabang</span>
             <h1 class="font-editorial text-2xl font-normal">Masuk Akun Petugas</h1>
@@ -13,7 +13,7 @@
 
         <div class="p-6 sm:p-7">
             @if ($errors->any())
-                <div class="mb-5 rounded-lg bg-red-50 border border-red-200 p-4 text-xs sm:text-sm text-red-800">
+                <div class="mb-5 rounded-lg bg-red-50 border border-red-200 p-4 text-xs sm:text-sm text-red-800 anim-fade-in">
                     {{ $errors->first() }}
                 </div>
             @endif
@@ -25,23 +25,23 @@
                     <label class="block text-xs uppercase tracking-wider font-semibold text-slate-700 mb-1.5">Email Petugas</label>
                     <input type="email" name="email" value="{{ old('email') }}" required autofocus
                         placeholder="ao.pontianak@baf-kalbar.test"
-                        class="w-full rounded-lg border border-slate-300 bg-[#F8FAFC] px-4 py-3 text-sm text-slate-900 focus:border-[#0B3B78] focus:bg-white focus:outline-none">
+                        class="w-full rounded-lg border border-slate-300 bg-[#F8FAFC] px-4 py-3 text-sm text-slate-900 transition focus:border-[#0B3B78] focus:bg-white focus:outline-none">
                 </div>
 
                 <div>
                     <label class="block text-xs uppercase tracking-wider font-semibold text-slate-700 mb-1.5">Kata Sandi</label>
                     <input type="password" name="password" required
                         placeholder="••••••••••••"
-                        class="w-full rounded-lg border border-slate-300 bg-[#F8FAFC] px-4 py-3 text-sm text-slate-900 focus:border-[#0B3B78] focus:bg-white focus:outline-none">
+                        class="w-full rounded-lg border border-slate-300 bg-[#F8FAFC] px-4 py-3 text-sm text-slate-900 transition focus:border-[#0B3B78] focus:bg-white focus:outline-none">
                 </div>
 
-                <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-600">
+                <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-600 cursor-pointer">
                     <input type="checkbox" name="remember" class="rounded border-slate-300">
                     Ingat sesi login
                 </label>
 
                 <button type="submit"
-                    class="w-full py-3.5 px-5 rounded-lg bg-[#0B3B78] hover:bg-[#072752] text-white font-bold text-sm tracking-wide transition cursor-pointer">
+                    class="btn-reactive w-full py-3.5 px-5 rounded-lg bg-[#0B3B78] hover:bg-[#072752] text-white font-bold text-sm tracking-wide cursor-pointer">
                     Masuk ke Workspace
                 </button>
             </form>
