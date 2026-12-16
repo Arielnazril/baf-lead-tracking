@@ -14,17 +14,23 @@ class LeadWorkflowService
     {
         return DB::transaction(function () use ($data) {
             $ao = $this->findBestAoForArea((int) $data['area_id']);
+            $amount = isset($data['estimated_amount']) ? (int) $data['estimated_amount'] : null;
+            $tenor = (int) ($data['tenor_months'] ?? 24);
+            $monthlyIncome = isset($data['monthly_income']) ? (int) $data['monthly_income'] : null;
 
             $application = Application::create([
                 'ticket_code' => $this->generateTicketCode(),
                 'applicant_name' => $data['applicant_name'],
                 'applicant_phone' => $this->normalizePhone($data['applicant_phone']),
                 'address' => $data['address'] ?? null,
+                'occupation_type' => $data['occupation_type'] ?? 'Karyawan / Pegawai',
+                'monthly_income' => $monthlyIncome,
                 'area_id' => $data['area_id'],
                 'financing_product_id' => $data['financing_product_id'],
                 'assigned_ao_id' => $ao?->id,
-                'estimated_amount' => $data['estimated_amount'] ?? null,
-                'tenor_months' => $data['tenor_months'] ?? 24,
+                'estimated_amount' => $amount,
+                'tenor_months' => $tenor,
+                'estimated_installment' => $this->calculateIndicativeInstallment($amount, $tenor),
                 'status' => 'NEW_LEAD',
             ]);
 
@@ -33,11 +39,59 @@ class LeadWorkflowService
                 'from_status' => null,
                 'to_status' => 'NEW_LEAD',
                 'changed_by' => null,
-                'note' => 'Pengajuan masuk dari formulir publik' . ($ao ? " (Otomatis ditugaskan ke AO {$ao->name})" : ''),
+                'note' => 'Pengajuan masuk dari kanal digital Kalbar' . ($ao ? " • Routing otomatis ke AO {$ao->name}" : ''),
             ]);
 
             return $application;
         });
+    }
+
+    public function calculateIndicativeInstallment(?int $amount, int $tenor): ?int
+    {
+        if (!$amount || $amount <= 0 || $tenor <= 0) {
+            return null;
+        }
+
+        // Ilustrasi estimasi awal (bukan penawaran mengikat)
+        return (int) round(($amount * 1.18) / $tenor);
+    }
+
+    public function evaluateCapacityRatio(Application $application): array
+    {
+        $income = (int) ($application->monthly_income ?? 0);
+        $installment = (int) ($application->estimated_installment ?? 0);
+
+        if ($income <= 0 || $installment <= 0) {
+            return [
+                'ratio_percent' => null,
+                'label' => 'Perlu Data Penghasilan & Nominal',
+                'tone' => 'neutral',
+            ];
+        }
+
+        $ratio = round(($installment / $income) * 100, 1);
+
+        if ($ratio <= 35) {
+            return [
+                'ratio_percent' => $ratio,
+                'label' => "Sehat ({$ratio}% dari penghasilan)",
+                'tone' => 'good',
+            ];
+        }
+
+        if ($ratio <= 50) {
+            return [
+                'ratio_percent' => $ratio,
+                'label' => "Perlu Perhatian ({$ratio}% dari penghasilan)",
+                'tone' => 'warn',
+            ];
+        }
+
+        return [
+            'ratio_percent' => $ratio,
+            'label' => "Beban Tinggi ({$ratio}% dari penghasilan)",
+            'tone' => 'high',
+        ];
     }
 
     public function transitionStatus(Application $application, string $newStatus, User $actor, ?string $note = null): Application
@@ -52,7 +106,7 @@ class LeadWorkflowService
         $currentStatus = $application->status;
 
         if (!isset($allowedTransitions[$currentStatus]) || !in_array($newStatus, $allowedTransitions[$currentStatus], true)) {
-            throw new InvalidArgumentException("Perubahan status dari {$currentStatus} ke {$newStatus} tidak diizinkan.");
+            throw new InvalidArgumentException("Transisi status dari {$currentStatus} ke {$newStatus} tidak valid.");
         }
 
         if ($newStatus === 'CREDIT_REVIEW') {
@@ -62,12 +116,12 @@ class LeadWorkflowService
                 ->exists();
 
             if (!$hasValidKtp) {
-                throw new InvalidArgumentException('Dokumen KTP wajib diunggah dan diverifikasi valid sebelum masuk ke Credit Review.');
+                throw new InvalidArgumentException('Dokumen KTP wajib diunggah dan berstatus VALID sebelum masuk ke tahap Analisis Kredit.');
             }
         }
 
         if (in_array($newStatus, ['APPROVED', 'REJECTED'], true) && !$actor->isSupervisor()) {
-            throw new InvalidArgumentException('Hanya Branch Supervisor yang berwenang menetapkan keputusan akhir.');
+            throw new InvalidArgumentException('Hanya Supervisor yang berwenang menetapkan keputusan akhir (APPROVED / REJECTED).');
         }
 
         return DB::transaction(function () use ($application, $currentStatus, $newStatus, $actor, $note) {
@@ -112,7 +166,7 @@ class LeadWorkflowService
     private function generateTicketCode(): string
     {
         $nextId = (Application::max('id') ?? 0) + 1;
-        return 'BAF-PTK-' . str_pad((string) $nextId, 4, '0', STR_PAD_LEFT);
+        return 'BAF-KB-' . str_pad((string) $nextId, 4, '0', STR_PAD_LEFT);
     }
 
     private function normalizePhone(string $phone): string
