@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'BAF Pontianak • Ajukan Pembiayaan & Cek Status')
+@section('title', 'BAF Kalimantan Barat • Ajukan Pembiayaan & Cek Status')
 
 @section('content')
 <!-- Hero Section Mewah -->
@@ -8,13 +8,13 @@
     <div class="max-w-6xl mx-auto px-4 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-7 space-y-5">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wide">
-                LAYANAN PEMBIAYAAN AREA PONTIANAK & KUBU RAYA
+                JARINGAN LAYANAN SE-KALIMANTAN BARAT
             </div>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight">
-                Solusi Pembiayaan <span class="text-amber-400">Cepat, Jelas & Terpantau</span> Sampai Cair
+                Pembiayaan <span class="text-amber-400">Terpercaya & Mudah</span> di Seluruh Kalimantan Barat
             </h1>
             <p class="text-slate-300 text-base leading-relaxed max-w-2xl">
-                Dirancang agar mudah diikuti siapa saja. Cukup isi data singkat tanpa ribet unggah berkas di awal—petugas Account Officer (AO) area Anda siap membantu via WhatsApp dan survei langsung.
+                Melayani pengajuan dari Pontianak, Singkawang, Sambas, Sanggau, hingga Sandai & Ketapang. Form dibuat simpel tanpa ribet unggah berkas di awal—petugas AO wilayah Anda siap membantu langsung.
             </p>
 
             <div class="flex flex-col sm:flex-row gap-3 pt-1">
@@ -27,53 +27,54 @@
             </div>
         </div>
 
-        <!-- Kartu Ringkas Keunggulan -->
         <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
             <div class="rounded-2xl bg-white/5 border border-white/10 p-4 backdrop-blur">
-                <div class="text-amber-400 font-black text-lg">01 • Tanpa Login</div>
-                <p class="text-xs text-slate-300 mt-1">Ajukan & pantau progres pakai kode tiket atau nomor WA.</p>
+                <div class="text-amber-400 font-black text-lg">Multi-Wilayah</div>
+                <p class="text-xs text-slate-300 mt-1">Otomatis terhubung ke AO sesuai kota/kabupaten di Kalbar.</p>
             </div>
             <div class="rounded-2xl bg-white/5 border border-white/10 p-4 backdrop-blur">
-                <div class="text-amber-400 font-black text-lg">02 • AO Per Area</div>
-                <p class="text-xs text-slate-300 mt-1">Otomatis diarahkan ke petugas AO sesuai kecamatan Anda.</p>
+                <div class="text-amber-400 font-black text-lg">Multi-Produk</div>
+                <p class="text-xs text-slate-300 mt-1">Motor baru, BAF Dana Syariah BPKB, hingga mobil & multiguna.</p>
             </div>
             <div class="rounded-2xl bg-white/5 border border-white/10 p-4 backdrop-blur">
-                <div class="text-amber-400 font-black text-lg">03 • Dibantu Berkas</div>
-                <p class="text-xs text-slate-300 mt-1">Foto KTP, KK, & dokumen dibantu saat dihubungi/survei.</p>
+                <div class="text-amber-400 font-black text-lg">Tanpa Login</div>
+                <p class="text-xs text-slate-300 mt-1">Cukup pakai kode tiket atau nomor WA untuk pantau progres.</p>
             </div>
             <div class="rounded-2xl bg-white/5 border border-white/10 p-4 backdrop-blur">
-                <div class="text-amber-400 font-black text-lg">04 • Transparan</div>
-                <p class="text-xs text-slate-300 mt-1">Pantau 4 tahap proses secara jelas kapan saja.</p>
+                <div class="text-amber-400 font-black text-lg">Audit & Verifikasi</div>
+                <p class="text-xs text-slate-300 mt-1">Berkas & status diproses terstruktur di dashboard internal.</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Produk Pembiayaan -->
+<!-- Daftar Kantor Cabang & Titik Layanan di Kalimantan Barat -->
 <section class="max-w-6xl mx-auto px-4 pt-10">
-    <div class="flex items-end justify-between gap-4 mb-5">
-        <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Pilihan Layanan</span>
-            <h2 class="text-2xl font-extrabold text-slate-900">Produk Pembiayaan Unggulan</h2>
-        </div>
+    <div class="mb-5">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Jaringan Cabang</span>
+        <h2 class="text-2xl font-extrabold text-slate-900">Kantor Cabang & Wilayah Layanan di Kalimantan Barat</h2>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md transition">
-            <div class="text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-blue-800 inline-block mb-3">KENDARAAN</div>
-            <h3 class="text-lg font-bold text-slate-900">Pembiayaan Motor Baru</h3>
-            <p class="text-sm text-slate-600 mt-1.5">Miliki motor impian untuk aktivitas harian maupun usaha dengan skema cicilan terencana.</p>
-        </div>
-        <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md transition">
-            <div class="text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-800 inline-block mb-3">SYARIAH & BPKB</div>
-            <h3 class="text-lg font-bold text-slate-900">BAF Dana Syariah</h3>
-            <p class="text-sm text-slate-600 mt-1.5">Solusi pembiayaan berbasis prinsip syariah dengan jaminan BPKB kendaraan untuk kebutuhan keluarga & usaha.</p>
-        </div>
-        <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md transition">
-            <div class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-800 inline-block mb-3">MULTIGUNA</div>
-            <h3 class="text-lg font-bold text-slate-900">Pembiayaan Mobil & Multiguna</h3>
-            <p class="text-sm text-slate-600 mt-1.5">Dukungan pembiayaan terstruktur dengan pendampingan petugas cabang Pontianak.</p>
-        </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        @foreach ($areas as $area)
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm flex flex-col justify-between gap-3">
+                <div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-blue-900 bg-blue-50 px-2.5 py-1 rounded-lg">
+                            {{ $area->branch_name }}
+                        </span>
+                        <span class="text-[11px] font-mono text-slate-400">{{ $area->code }}</span>
+                    </div>
+                    <h3 class="font-bold text-slate-900 mt-2.5 text-base">Wilayah: {{ $area->name }}</h3>
+                    @if ($area->branch_address)
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">{{ $area->branch_address }}</p>
+                    @endif
+                </div>
+                <a href="#form-pengajuan" class="text-xs font-bold text-amber-700 hover:text-amber-800">
+                    Ajukan untuk area ini →
+                </a>
+            </div>
+        @endforeach
     </div>
 </section>
 
@@ -115,12 +116,14 @@
                     </div>
 
                     <div>
-                        <label class="block text-sm font-bold text-slate-800 mb-1.5">3. Kecamatan / Area Tinggal *</label>
+                        <label class="block text-sm font-bold text-slate-800 mb-1.5">3. Cabang / Wilayah Kalbar *</label>
                         <select name="area_id" required
                             class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-base bg-white focus:border-blue-700 focus:outline-none">
-                            <option value="">-- Pilih Area --</option>
+                            <option value="">-- Pilih Cabang / Wilayah --</option>
                             @foreach ($areas as $area)
-                                <option value="{{ $area->id }}" @selected(old('area_id') == $area->id)>{{ $area->name }}</option>
+                                <option value="{{ $area->id }}" @selected(old('area_id') == $area->id)>
+                                    {{ $area->branch_name }} ({{ $area->name }})
+                                </option>
                             @endforeach
                         </select>
                     </div>
@@ -150,6 +153,7 @@
                             <option value="12" @selected(old('tenor_months') == 12)>12 Bulan</option>
                             <option value="24" @selected(old('tenor_months', 24) == 24)>24 Bulan</option>
                             <option value="36" @selected(old('tenor_months') == 36)>36 Bulan</option>
+                            <option value="48" @selected(old('tenor_months') == 48)>48 Bulan</option>
                         </select>
                     </div>
                 </div>
@@ -157,7 +161,7 @@
                 <div>
                     <label class="block text-sm font-bold text-slate-800 mb-1.5">5. Alamat Singkat / Patokan (Opsional)</label>
                     <input type="text" name="address" value="{{ old('address') }}"
-                        placeholder="Contoh: Jl. Ahmad Yani / nama jalan atau gang"
+                        placeholder="Contoh: Jl. Ahmad Yani / nama jalan, kelurahan, atau patokan"
                         class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-base focus:border-blue-700 focus:outline-none">
                 </div>
 
@@ -183,10 +187,10 @@
             </div>
 
             <div class="space-y-2.5 text-xs text-slate-300 border-t border-white/10 pt-4">
-                <div class="font-semibold text-white">Apa yang terjadi setelah kirim formulir?</div>
-                <p>1. Sistem langsung membuatkan kode tiket unik (misal: <span class="font-mono text-amber-300">BAF-PTK-0003</span>).</p>
-                <p>2. Pengajuan masuk ke antrean AO wilayah Pontianak/Kubu Raya.</p>
-                <p>3. Petugas menghubungi via WhatsApp & memandu proses berikutnya.</p>
+                <div class="font-semibold text-white">Alur Proses Setelah Pengajuan Masuk:</div>
+                <p>1. Kode tiket unik langsung terbit untuk memantau status.</p>
+                <p>2. Sistem mengarahkan lead ke AO cabang Kalbar terkait.</p>
+                <p>3. AO menghubungi via WA, membantu berkas, & meneruskan ke review kredit.</p>
             </div>
         </div>
     </div>
@@ -201,7 +205,6 @@
     function updateSimulation() {
         const amount = Math.max(0, Number(amountInput?.value || 0));
         const tenor = Math.max(1, Number(tenorSelect?.value || 24));
-        // Ilustrasi sederhana pokok + margin indikatif 20%
         const monthly = Math.round((amount * 1.20) / tenor);
         resultEl.textContent = 'Rp ' + monthly.toLocaleString('id-ID');
         metaEl.textContent = 'Nominal Rp ' + amount.toLocaleString('id-ID') + ' • Tenor ' + tenor + ' Bulan';

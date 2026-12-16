@@ -10,8 +10,10 @@ return new class extends Migration
     {
         Schema::create('areas', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('code', 10)->unique();
+            $table->string('name'); // Contoh: Pontianak Kota, Singkawang Barat, Kapuas (Sanggau), Sandai (Ketapang)
+            $table->string('branch_name'); // Contoh: BAF Pontianak, BAF Singkawang, BAF Sambas, BAF Sanggau, BAF Sandai (Ketapang)
+            $table->string('branch_address')->nullable();
+            $table->string('code', 15)->unique();
             $table->timestamps();
         });
     }

@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Area extends Model
 {
-    protected $fillable = ['name', 'code'];
+    protected $fillable = ['name', 'branch_name', 'branch_address', 'code'];
 
     public function users(): HasMany
     {
